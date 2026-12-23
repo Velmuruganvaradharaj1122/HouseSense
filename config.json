@@ -1,0 +1,19 @@
+{
+  "name": "HouseSense",
+  "title": "Estimate a home sale price",
+  "fields": [
+    "Living area (sq ft)",
+    "Overall quality (1\u201310)",
+    "Year built",
+    "Garage spaces"
+  ],
+  "sample": [
+    1600,
+    6,
+    1998,
+    2
+  ],
+  "unit": "USD",
+  "source": "Historical Ames housing sales via https://github.com/INRIA/scikit-learn-mooc/blob/main/datasets/house_prices.csv \u2022 D. De Cock. Historical estimates only.",
+  "kind": "number"
+}
