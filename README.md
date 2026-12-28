@@ -1,5 +1,9 @@
 # HouseSense — Appraisal Studio
 
+## Live preview
+
+Open the [GitHub Pages interface](https://velmuruganvaradharaj1122.github.io/HouseSense/). GitHub Pages hosts the static frontend. Price estimates and model insights need the FastAPI backend, which GitHub Pages cannot run. Run the backend locally using the Quick Start instructions below for full predictions.
+
 Estimate a home sale price locally using a 60-tree Random Forest Regressor trained on 1,460 historical Ames housing sales. No external AI service, API key, or GPU required.
 
 ## Project Structure
