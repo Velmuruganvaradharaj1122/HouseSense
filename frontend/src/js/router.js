@@ -25,9 +25,19 @@ let onRouteChange = null;
 let pageRoot = null;
 let viewRegistry = {};
 
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
 export function normalizePath(pathname) {
-  if (!pathname || pathname === "/") return "/";
-  return pathname.replace(/\/+$/, "") || "/";
+  let path = pathname || "/";
+  if (basePath && (path === basePath || path.startsWith(`${basePath}/`))) {
+    path = path.slice(basePath.length) || "/";
+  }
+  if (!path || path === "/") return "/";
+  return path.replace(/\/+$/, "") || "/";
+}
+
+function publicPath(path) {
+  return basePath ? `${basePath}${path === "/" ? "/" : path}` : path;
 }
 
 export function getViewFromPath(pathname = window.location.pathname) {
@@ -65,7 +75,7 @@ export function initRouter({ root, views, onChange }) {
 
   const initialPath = normalizePath(window.location.pathname);
   if (window.location.pathname !== initialPath) {
-    window.history.replaceState({ view: getViewFromPath(initialPath) }, "", initialPath);
+    window.history.replaceState({ view: getViewFromPath(initialPath) }, "", publicPath(initialPath));
   }
   renderPath(initialPath, { push: false, focusMain: false });
 }
@@ -87,9 +97,9 @@ async function renderPath(pathname, { push = true, replace = false, focusMain = 
   if (!entry || !pageRoot) return viewName;
 
   if (push && window.location.pathname !== path) {
-    window.history.pushState({ view: viewName }, "", path);
+    window.history.pushState({ view: viewName }, "", publicPath(path));
   } else if (replace && window.location.pathname !== path) {
-    window.history.replaceState({ view: viewName }, "", path);
+    window.history.replaceState({ view: viewName }, "", publicPath(path));
   }
 
   activeView = viewName;
