@@ -1,0 +1,64 @@
+<aside class="sidebar" id="site-sidebar" aria-label="Workspace navigation">
+  <div class="sidebar-top">
+    <a href="/" data-route="/" class="brand" aria-label="HouseSense home">
+      <span class="brand-mark" id="brand-logo" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name" id="brand-name">HouseSense</span>
+        <span class="brand-sub">Appraisal Studio</span>
+      </span>
+    </a>
+
+    <nav class="side-nav" id="primary-nav" aria-label="Primary">
+      <span class="side-group-label">Workspace</span>
+      <a href="/" data-route="/" class="side-link">
+        <span class="icon-slot" data-icon="home"></span>
+        <span>Estimate</span>
+      </a>
+      <a href="/history" data-route="/history" class="side-link">
+        <span class="icon-slot" data-icon="history"></span>
+        <span>History</span>
+        <span class="nav-badge" id="nav-history-count" hidden>0</span>
+      </a>
+      <a href="/insights" data-route="/insights" class="side-link">
+        <span class="icon-slot" data-icon="chart"></span>
+        <span>Insights</span>
+      </a>
+      <a href="/guide" data-route="/guide" class="side-link">
+        <span class="icon-slot" data-icon="book"></span>
+        <span>Guide</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-presets" id="sidebar-presets">
+      <span class="side-group-label">Quick scenarios</span>
+      <button type="button" class="side-preset-btn" data-quick-preset="starter">
+        <span>Starter home</span>
+        <span class="preset-spec">1,050 ft²</span>
+      </button>
+      <button type="button" class="side-preset-btn" data-quick-preset="sample">
+        <span>Sample baseline</span>
+        <span class="preset-spec">1,600 ft²</span>
+      </button>
+      <button type="button" class="side-preset-btn" data-quick-preset="family">
+        <span>Family home</span>
+        <span class="preset-spec">2,250 ft²</span>
+      </button>
+      <button type="button" class="side-preset-btn" data-quick-preset="custom">
+        <span>Custom build</span>
+        <span class="preset-spec">3,100 ft²</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="model-status-card">
+      <div class="model-status-row">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="model-status-title">Local CPU model</span>
+      </div>
+      <span class="model-status-metric" id="sidebar-metric">Random Forest · 60 trees</span>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
