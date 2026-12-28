@@ -1,0 +1,55 @@
+<div class="page-view page-insights" data-view="insights">
+  <section class="page-header-row">
+    <div>
+      <h1 class="page-title">Market &amp; model insights</h1>
+      <p class="page-subtitle">Live distributions and feature weights computed directly from the 1,460 Ames housing sales and trained random forest.</p>
+    </div>
+    <span class="metrics-chip" id="insights-metrics-chip">Loading metrics…</span>
+  </section>
+
+  <section class="kpi-grid" id="insights-kpis" aria-label="Dataset summary metrics"></section>
+
+  <div class="insights-grid">
+    <section class="panel chart-card" id="feature-importance-card" aria-labelledby="fi-heading">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="fi-heading">Model feature importance</h2>
+          <p class="panel-copy">Relative contribution of each input across the 60 decision trees.</p>
+        </div>
+      </div>
+      <div id="feature-importance-chart" class="bar-chart"></div>
+    </section>
+
+    <section class="panel chart-card" aria-labelledby="quality-heading">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="quality-heading">Median price by overall quality</h2>
+          <p class="panel-copy">Historical Ames sale medians grouped across quality tiers 1–10.</p>
+        </div>
+      </div>
+      <div id="quality-chart" class="svg-chart-wrap"></div>
+    </section>
+
+    <section class="panel chart-card" aria-labelledby="area-heading">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="area-heading">Median price by living area</h2>
+          <p class="panel-copy">How above-grade square footage scales sale price in the dataset.</p>
+        </div>
+      </div>
+      <div id="area-chart" class="bar-chart"></div>
+    </section>
+
+    <section class="panel chart-card" aria-labelledby="decade-heading">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="decade-heading">Median price by decade built</h2>
+          <p class="panel-copy">Long-run valuation profile by original construction era.</p>
+        </div>
+      </div>
+      <div id="decade-chart" class="svg-chart-wrap"></div>
+    </section>
+  </div>
+
+  <div class="insights-error" id="insights-error" role="alert" hidden></div>
+</div>

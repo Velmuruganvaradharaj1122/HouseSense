@@ -1,0 +1,49 @@
+<div class="page-view page-history" data-view="history">
+  <section class="page-header-row">
+    <div>
+      <h1 class="page-title">Saved estimates</h1>
+      <p class="page-subtitle">Compare valuations, tag shortlisted properties, reload any setup into the estimator, or export a CSV snapshot.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-secondary btn-sm" id="export-csv-btn">Export CSV</button>
+      <button type="button" class="btn-danger-ghost btn-sm" id="clear-history-btn">Clear all</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid history-kpi-grid" id="history-kpis" aria-label="Saved history summary"></section>
+
+  <section class="panel history-shell" aria-label="Saved valuations ledger">
+    <div class="history-controls" id="history-controls">
+      <div class="search-field">
+        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+        <input type="search" id="history-search" class="text-input" placeholder="Search by label, year, or status…" aria-label="Search saved estimates" />
+      </div>
+
+      <div class="control-group">
+        <select id="history-status-filter" class="select-input" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Compared">Compared</option>
+          <option value="Archived">Archived</option>
+        </select>
+
+        <select id="history-sort" class="select-input" aria-label="Sort saved estimates">
+          <option value="newest">Newest first</option>
+          <option value="price-desc">Highest price</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="area-desc">Largest area</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="history-summary-strip" id="history-summary" aria-live="polite"></div>
+    <div class="history-list" id="history-list"></div>
+
+    <div class="empty-state" id="history-empty" hidden>
+      <div class="empty-icon" data-icon="home" aria-hidden="true"></div>
+      <h2 class="empty-title">No saved estimates yet</h2>
+      <p class="empty-copy">Generate an estimate and click Save to history to build your comparison ledger.</p>
+      <a href="/" data-route="/" class="btn-primary">Open estimator</a>
+    </div>
+  </section>
+</div>
