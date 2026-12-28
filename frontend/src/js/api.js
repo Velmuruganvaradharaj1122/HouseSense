@@ -1,5 +1,8 @@
+const isPagesPreview = import.meta.env.BASE_URL !== "/";
+
 export async function fetchConfig() {
-  const response = await fetch("/config", {
+  const configUrl = isPagesPreview ? `${import.meta.env.BASE_URL}config.json` : "/config";
+  const response = await fetch(configUrl, {
     headers: { Accept: "application/json" },
   });
   if (!response.ok) {
@@ -9,6 +12,9 @@ export async function fetchConfig() {
 }
 
 export async function runPrediction(values) {
+  if (isPagesPreview) {
+    throw new Error("This GitHub Pages preview needs the FastAPI backend before it can estimate prices.");
+  }
   const response = await fetch("/run", {
     method: "POST",
     headers: {
@@ -25,6 +31,9 @@ export async function runPrediction(values) {
 }
 
 export async function fetchInsights() {
+  if (isPagesPreview) {
+    throw new Error("Model insights need the FastAPI backend, which GitHub Pages cannot run.");
+  }
   const response = await fetch("/api/insights", {
     headers: { Accept: "application/json" },
   });
