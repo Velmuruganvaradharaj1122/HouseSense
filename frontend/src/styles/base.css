@@ -284,3 +284,9 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+.pages-preview-note {
+  margin: 1rem;
+  border-inline-start: 3px solid var(--accent, #63a98f);
+  color: var(--text-secondary, #aebbc7);
+}
