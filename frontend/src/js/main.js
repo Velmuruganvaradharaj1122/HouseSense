@@ -60,7 +60,11 @@ async function bootstrap() {
     onQuickPreset: (presetKey) => applyQuickPresetFromSidebar(presetKey),
   });
   if (isPagesPreview) {
-    document.querySelectorAll("[data-start-tour]").forEach((button) => button.remove());
+    document.querySelectorAll("[data-start-tour], #topbar-tour-btn").forEach((button) => button.remove());
+    const statusTitle = document.querySelector(".model-status-title");
+    const statusMetric = document.getElementById("sidebar-metric");
+    if (statusTitle) statusTitle.textContent = "Static demo";
+    if (statusMetric) statusMetric.textContent = "Backend not connected";
   }
   headerApi.updateBadges(state.history);
   initFooter();
