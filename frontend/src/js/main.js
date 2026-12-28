@@ -68,6 +68,10 @@ async function bootstrap() {
   try {
     state.config = await fetchConfig();
     headerApi.syncModelMeta();
+    if (isPagesPreview) {
+      const footerNote = document.getElementById("footer-dataset-note");
+      if (footerNote) footerNote.textContent = "Static UI preview · FastAPI backend not connected";
+    }
   } catch (err) {
     if (pageRoot) {
       const msg = document.createElement("div");
