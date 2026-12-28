@@ -1,0 +1,107 @@
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/pages.css";
+import "../styles/footer.css";
+import "../styles/palette.css";
+import "../styles/tour.css";
+
+import sidebarTemplate from "../components/sidebar.html?raw";
+import headerTemplate from "../components/header.html?raw";
+import footerTemplate from "../components/footer.html?raw";
+import paletteTemplate from "../components/command-palette.html?raw";
+
+import estimateTemplate from "../pages/estimate.html?raw";
+import historyTemplate from "../pages/history.html?raw";
+import insightsTemplate from "../pages/insights.html?raw";
+import guideTemplate from "../pages/guide.html?raw";
+import notFoundTemplate from "../pages/not-found.html?raw";
+
+import { fetchConfig } from "./api.js";
+import { initCommandPalette } from "./command-palette.js";
+import { initFooter } from "./footer.js";
+import { initHeader } from "./header.js";
+import { applyQuickPresetFromSidebar, mountEstimatePage } from "./pages/estimate.js";
+import { mountGuidePage } from "./pages/guide.js";
+import { mountHistoryPage } from "./pages/history.js";
+import { mountInsightsPage } from "./pages/insights.js";
+import { initRouter } from "./router.js";
+import { state } from "./state.js";
+import { applyTheme, getTheme } from "./theme.js";
+import { maybeAutoLaunchTour, startTour } from "./tour.js";
+
+async function bootstrap() {
+  applyTheme(getTheme());
+
+  const sidebarSlot = document.getElementById("sidebar-slot");
+  const headerSlot = document.getElementById("header-slot");
+  const footerSlot = document.getElementById("footer-slot");
+  const paletteSlot = document.getElementById("palette-slot");
+  const pageRoot = document.getElementById("page-root");
+
+  if (sidebarSlot) sidebarSlot.innerHTML = sidebarTemplate;
+  if (headerSlot) headerSlot.innerHTML = headerTemplate;
+  if (footerSlot) footerSlot.innerHTML = footerTemplate;
+  if (paletteSlot) paletteSlot.innerHTML = paletteTemplate;
+
+  const triggerTour = () => startTour({ fromAuto: false });
+
+  let headerApi = null;
+  const paletteApi = initCommandPalette({
+    onStartTour: triggerTour,
+    onThemeChange: () => headerApi?.syncThemeIcon(),
+  });
+
+  headerApi = initHeader({
+    onOpenPalette: () => paletteApi.open(),
+    onStartTour: triggerTour,
+    onQuickPreset: (presetKey) => applyQuickPresetFromSidebar(presetKey),
+  });
+  headerApi.updateBadges(state.history);
+  initFooter();
+
+  try {
+    state.config = await fetchConfig();
+    headerApi.syncModelMeta();
+  } catch (err) {
+    if (pageRoot) {
+      const msg = document.createElement("div");
+      msg.className = "panel";
+      msg.textContent = err.message || "Unable to connect to the local HouseSense backend.";
+      pageRoot.append(msg);
+    }
+    return;
+  }
+
+  initRouter({
+    root: pageRoot,
+    views: {
+      estimate: {
+        template: estimateTemplate,
+        mount: (root) => mountEstimatePage(root),
+      },
+      history: {
+        template: historyTemplate,
+        mount: (root) => mountHistoryPage(root),
+      },
+      insights: {
+        template: insightsTemplate,
+        mount: (root) => mountInsightsPage(root),
+      },
+      guide: {
+        template: guideTemplate,
+        mount: (root) => mountGuidePage(root, { onStartTour: triggerTour }),
+      },
+      "not-found": {
+        template: notFoundTemplate,
+      },
+    },
+    onChange: (_view, path) => {
+      headerApi.setActiveRoute(path);
+    },
+  });
+
+  maybeAutoLaunchTour();
+}
+
+bootstrap();
