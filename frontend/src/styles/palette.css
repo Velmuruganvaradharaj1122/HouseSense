@@ -1,0 +1,129 @@
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(11, 17, 32, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(14vh, 110px) 14px 20px;
+}
+
+.palette-dialog {
+  width: min(520px, 100%);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: palettePop 0.16s ease;
+}
+
+@keyframes palettePop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.palette-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.palette-search-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-tertiary);
+  flex-shrink: 0;
+}
+
+.palette-search-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.palette-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+  outline: none;
+  min-width: 0;
+}
+
+.palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: min(360px, 55vh);
+  overflow-y: auto;
+}
+
+.palette-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  text-align: left;
+  color: var(--ink-primary);
+  transition: background-color 0.12s ease;
+}
+
+.palette-item:hover,
+.palette-item.is-selected {
+  background: var(--accent-soft);
+}
+
+.palette-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.palette-item-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.palette-item-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.palette-item-title {
+  display: block;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+
+.palette-item-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.palette-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}

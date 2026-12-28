@@ -1,0 +1,234 @@
+.site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  height: var(--footer-h);
+  background: var(--bg-footer);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  height: 100%;
+  padding: 0 clamp(14px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-credit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.copyright-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-xs);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.copyright-link:hover,
+.copyright-link:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.footer-meta-text {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* GitHub profile hover preview card */
+.profile-preview-card {
+  position: fixed;
+  left: 16px;
+  bottom: calc(var(--footer-h) + 10px);
+  z-index: 75;
+  width: min(336px, calc(100vw - 24px));
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--preview-bg);
+  border: 1px solid var(--preview-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink-primary);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.profile-preview-card.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.preview-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f1d36 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.preview-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-name {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.preview-handle {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-gh-badge {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.preview-gh-badge svg {
+  width: 100%;
+  height: 100%;
+}
+
+.preview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.preview-row {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+.preview-icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.preview-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.preview-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+
+.preview-stat {
+  text-align: center;
+}
+
+.preview-stat strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-stat span {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.preview-cta {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.preview-cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 560px) {
+  .footer-meta {
+    display: none;
+  }
+
+  .footer-inner {
+    justify-content: center;
+  }
+
+  .copyright-link {
+    margin-left: 0;
+  }
+}
