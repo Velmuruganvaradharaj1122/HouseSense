@@ -30,6 +30,8 @@ import { state } from "./state.js";
 import { applyTheme, getTheme } from "./theme.js";
 import { maybeAutoLaunchTour, startTour } from "./tour.js";
 
+const isPagesPreview = import.meta.env.BASE_URL !== "/";
+
 async function bootstrap() {
   applyTheme(getTheme());
 
@@ -57,6 +59,9 @@ async function bootstrap() {
     onStartTour: triggerTour,
     onQuickPreset: (presetKey) => applyQuickPresetFromSidebar(presetKey),
   });
+  if (isPagesPreview) {
+    document.querySelectorAll("[data-start-tour]").forEach((button) => button.remove());
+  }
   headerApi.updateBadges(state.history);
   initFooter();
 
@@ -98,10 +103,18 @@ async function bootstrap() {
     },
     onChange: (_view, path) => {
       headerApi.setActiveRoute(path);
+      if (isPagesPreview && !pageRoot.querySelector("[data-pages-preview-note]")) {
+        const note = document.createElement("aside");
+        note.className = "panel pages-preview-note";
+        note.dataset.pagesPreviewNote = "";
+        note.setAttribute("role", "note");
+        note.textContent = "Static GitHub Pages preview. Price estimates and model insights need the FastAPI backend.";
+        pageRoot.prepend(note);
+      }
     },
   });
 
-  maybeAutoLaunchTour();
+  if (!isPagesPreview) maybeAutoLaunchTour();
 }
 
 bootstrap();
