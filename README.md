@@ -1,51 +1,85 @@
-# HouseSense
+# HouseSense — Appraisal Studio
 
-Home sale price estimation with random forest regression based on historical Ames housing data.
+Estimate a home sale price locally using a 60-tree Random Forest Regressor trained on 1,460 historical Ames housing sales. No external AI service, API key, or GPU required.
 
-Estimate a home sale price. Local, single-user demonstration. No external AI service, API key or GPU required.
+## Project Structure
 
-## Start locally
+```text
+HouseSense/
+├── backend/
+│   ├── app.py              # FastAPI API, model training, CSP/security headers & production serving
+│   ├── config.json         # Field labels, sample values, unit & provenance
+│   ├── data.json           # 1,460 Ames housing training pairs
+│   ├── metrics.txt         # Measured MAE & train/test split metrics
+│   ├── requirements.txt    # Python dependencies
+│   └── test.py             # API, validation, route, 404 & source-protection test suite
+├── frontend/
+│   ├── index.html          # Minimal app-shell (no inline CSS or scripts)
+│   ├── package.json        # Frontend build configuration
+│   ├── vite.config.js      # Minified production build (sourcemap disabled, opaque asset hashes)
+│   ├── public/
+│   │   └── favicon.svg
+│   └── src/
+│       ├── assets/         # Architectural blueprint SVG brand mark
+│       ├── components/     # Sidebar, utility topbar, fixed footer (hover card), command palette
+│       ├── pages/          # Separate HTML templates: estimate, history, insights, guide, not-found
+│       ├── styles/         # External CSS (tokens, base, layout, pages, footer, palette, tour)
+│       └── js/             # Modular JS: router, api, state, theme, spotlight tour & page controllers
+├── .gitignore
+└── README.md
+```
 
-Use Python 3.12 from this folder. On Windows activate with `.venv\Scripts\activate.bat` in Command Prompt instead of the source line. Installation requires internet access once.
+## Quick Start
 
-```sh
+### 1. Build the production frontend
+
+```powershell
+cd frontend
+npm install
+npm run build
+```
+
+Production output is emitted to `frontend/dist/` as single minified, hashed JS/CSS bundles with **no source maps**, **no console logs**, and **no raw `src/` scripts** exposed.
+
+### 2. Run the backend (serves API + production build)
+
+```powershell
+cd backend
 python -m venv .venv
-source .venv/bin/activate
+.venv\Scripts\activate
 python -m pip install -r requirements.txt
 python app.py train
 python test.py
 python app.py 8806
 ```
 
-Open http://127.0.0.1:8806/ and try the prefilled example or sample file. Stop with Ctrl+C. Keep the same port to retain browser data.
+Open `http://127.0.0.1:8806/` in your browser.
 
-Use 100–10000 square feet, quality 1–10, year 1800–2026 and 0–10 garage spaces. MAE is dollars. Estimates outside the training range are unreliable.
+### Development mode (optional hot reload)
 
-## Model and evaluation
+Keep the backend running on port `8806`, then in a second terminal:
 
-Historical Ames housing sales via https://github.com/INRIA/scikit-learn-mooc/blob/main/datasets/house_prices.csv • D. De Cock. Historical estimates only.
+```powershell
+cd frontend
+npm run dev
+```
 
-The included data.json contains input and label pairs. 60-tree random forest regression. A seeded 80/20 split uses seed 42. Training starts from scratch on CPU. Run `python app.py train` with the server stopped to regenerate local.joblib and metrics.txt. Only load models you trained yourself. The server also trains automatically on first run.
+Vite serves the app on `http://127.0.0.1:5173/` and proxies `/config`, `/run`, and `/api` to FastAPI.
 
-Measured locally with Python 3.12
+## Interface & Routes
 
-**MAE 21668.4886 • 1168 training / 292 test**
+- **Appraisal Studio Shell** — Fixed left workspace sidebar with navigation, quick scenario presets (`1,050 ft²`–`3,100 ft²`), and live local-model status card; collapses into a slide-over drawer on tablet and mobile.
+- **`/` (Estimate)** — Live Appraisal Hero Banner (`± MAE` range, price/sq ft, percentile, comparables, bookmark), clickable **1–10 Overall Quality Scorecard**, debounced live estimation, dynamic **Market Position Gauge** (min/median/max from the dataset), and property spec summary.
+- **`/history` (History)** — Top summary KPI cards above a searchable, filterable, sortable saved valuation ledger stored in `localStorage` with reload and CSV export.
+- **`/insights` (Insights)** — Live dataset KPIs, feature importances, living area bars, quality & decade column charts, and **garage capacity** breakdown card computed from `data.json`.
+- **`/guide` (Guide)** — Valid input ranges, model methodology, API reference, keyboard shortcuts (`Ctrl+K`, `Esc`), and tour replay banner.
+- **404 View** — Unknown extensionless routes return HTTP `404` with a branded Not Found view linking back to `/` and `/insights`.
+- **Spotlight Tour** — Auto-launches once for first-time visitors on `/` (persisted under `housesense_tour_v1`), never overrides deep links, and replays from the topbar **Tour** button, Guide page, or `Ctrl+K`.
+- **Fixed Footer** — Displays `© 2026 Velmurugan V` linking to GitHub with an interactive hover/focus profile preview card.
 
-Accuracy is the fraction correctly classified. MAE is mean absolute prediction error. See app.py for feature extraction and validation. Use only non-sensitive test examples. Any ledger, ticket, kitchen or board entries are saved in browser local storage and can be cleared there. Corrections do not automatically retrain the model.
+## API Endpoints
 
-## Files and tests
-
-- app.py contains training, inference and a loopback-only FastAPI server.
-- index.html contains the interface, CSS and browser logic.
-- config.json defines labels, example values and provenance.
-- requirements.txt lists dependencies.
-- test.py retrains and verifies the web routes, blank input rejection and sample prediction. Run with Python assertions enabled.
-- GET /config returns UI settings. POST /run accepts a JSON array of strings in field order. Image input uses base64. Open /docs for the schema.
-
-## Dataset attribution
-
-De Cock, D. (2011). Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project. Journal of Statistics Education, 19(3). The four numeric input features and sale price are from the historical [INRIA house prices dataset](https://github.com/INRIA/scikit-learn-mooc/blob/main/datasets/house_prices.csv). Its [dataset documentation](https://github.com/INRIA/scikit-learn-mooc/blob/main/datasets/README.md) lists Ames Housing as public domain. The JSON is a reduced-format derivative.
-
-## Portfolio
-
-[Velmurugan V — AI & Software Engineering Lab](https://velmuruganvaradharaj1122.github.io/MY_portfolio/#projects)
+- `GET /config` — Returns UI metadata, sample input, valid bounds, and model metrics.
+- `GET /api/insights` — Returns dataset aggregates (`summary`, `by_quality`, `by_decade`, `by_area`, `by_garage`) and Random Forest feature importances.
+- `POST /run` — Accepts a 4-element JSON array of strings in field order and returns the estimated sale price, confidence band, dataset bounds (`min_price`, `median_price`, `max_price`), percentile, and comparable stats.
+- Open `/docs` for the interactive OpenAPI schema.
