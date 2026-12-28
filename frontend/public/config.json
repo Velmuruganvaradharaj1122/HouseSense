@@ -1,0 +1,14 @@
+{
+  "name": "HouseSense",
+  "title": "Estimate a home sale price",
+  "fields": [
+    "Living area (sq ft)",
+    "Overall quality (1–10)",
+    "Year built",
+    "Garage spaces"
+  ],
+  "sample": [1600, 6, 1998, 2],
+  "unit": "USD",
+  "source": "Historical Ames housing sales. Static Pages preview only.",
+  "kind": "number"
+}
